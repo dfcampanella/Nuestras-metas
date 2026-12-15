@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada pareja guarda sus datos bajo households/{id}, donde id es el hash SHA-256
+    // de su código de pareja. Sin el código no se puede adivinar la ruta.
+    match /households/{house}/{coll}/{id} {
+      allow read, write: if house.size() == 64 && coll in ['goals', 'subs'];
+    }
+  }
+}
